@@ -44,3 +44,13 @@ h2 {
     font-size: 1.5rem;
     margin-bottom: 1rem;
 }
+
+/* Real-time typing feedback (underline as well as colour, so it doesn't rely on colour alone) */
+.word-correct {
+    color: #0d6efd;
+}
+
+.word-incorrect {
+    color: #dc3545;
+    text-decoration: underline wavy;
+}

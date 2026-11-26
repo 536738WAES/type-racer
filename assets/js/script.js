@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Test state
     let startTime = 0;
+    let currentText = "";
 
     /**
      * Returns a random item from an array
@@ -41,7 +42,29 @@ document.addEventListener("DOMContentLoaded", () => {
      * Shows a random sample text for the selected difficulty
      */
     const updateSampleText = () => {
-        sampleText.textContent = getRandomText(texts[difficultySelect.value]);
+        currentText = getRandomText(texts[difficultySelect.value]);
+        sampleText.textContent = currentText;
+    };
+
+    /**
+     * Colours each sample word as the user types:
+     * blue if typed correctly, red and underlined if not
+     */
+    const highlightWords = () => {
+        const sampleWords = currentText.split(" ");
+        const typedWords = userInput.value.trim().split(/\s+/);
+        const fragment = document.createDocumentFragment();
+
+        sampleWords.forEach((word, i) => {
+            const span = document.createElement("span");
+            span.textContent = word;
+            if (userInput.value.trim() !== "" && i < typedWords.length) {
+                span.className = typedWords[i] === word ? "word-correct" : "word-incorrect";
+            }
+            fragment.append(span, " ");
+        });
+
+        sampleText.replaceChildren(fragment);
     };
 
     /**
@@ -77,6 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
         stopBtn.disabled = false;
         userInput.disabled = false;
         userInput.value = "";
+        sampleText.textContent = currentText;
         userInput.focus();
     };
 
@@ -89,13 +113,14 @@ document.addEventListener("DOMContentLoaded", () => {
         stopBtn.disabled = true;
         userInput.disabled = true;
 
-        const correctWords = countCorrectWords(userInput.value, sampleText.textContent);
+        const correctWords = countCorrectWords(userInput.value, currentText);
         displayResults(seconds, calculateWpm(correctWords, seconds));
     };
 
     difficultySelect.addEventListener("change", updateSampleText);
     startBtn.addEventListener("click", startTest);
     stopBtn.addEventListener("click", stopTest);
+    userInput.addEventListener("input", highlightWords);
 
     // Start with a random text from the default difficulty
     updateSampleText();
