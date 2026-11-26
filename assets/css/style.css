@@ -1,42 +1,46 @@
-/* fonts */
-@import url("https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Nunito:wght@400;700&display=swap");
+:root {
+    --orange: #ff8400;
+    --orange-dark: #d96f00;
+}
 
 body {
-    font-family: Nunito, sans-serif;
+    font-family: "Nunito", sans-serif;
 }
 
-h1 {
-    font-family: Alegreya, serif;
+h1,
+h2 {
+    font-family: "Alegreya", serif;
 }
 
-header {
-    background-color: #ff8400;
-    color: white;
-}
-
-/* buttons */
-
-.btn-outline-orange {
-    border: 2px solid #ff8400;
-    transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out;
-    margin: 5px;
-}
-
-.btn-outline-orange:hover {
-    background-color: #ff8400;
+.site-header {
+    background-color: var(--orange);
     color: #fff;
 }
 
-
-/* results-area */
-
-#results-area {
-    box-shadow: 0 0 10px #ff8400;
-    border-radius: 10px;
-    padding: 20px;
+.btn-orange {
+    background-color: var(--orange);
+    border-color: var(--orange);
+    color: #000;
 }
 
-#results-area p {
+.btn-orange:hover,
+.btn-orange:focus-visible {
+    background-color: var(--orange-dark);
+    border-color: var(--orange-dark);
+    color: #000;
+}
+
+.sample-text {
+    background-color: #f8f9fa;
+    border-left: 4px solid var(--orange);
     font-size: 1.1rem;
-    margin-bottom: 5px;
+}
+
+.results dt {
+    font-weight: 700;
+}
+
+.results dd {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
 }

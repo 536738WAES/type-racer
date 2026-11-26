@@ -4,76 +4,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
     <title>TypeRacer</title>
+
+    <!-- Google Fonts: Alegreya (headings) and Nunito (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400..900&family=Nunito:wght@200..1000&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 and Font Awesome (free, no kit needed) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
-    <header>
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12 text-center my-4">
-                    <h1>TypeRacer</h1>
-                    <button class="btn btn-light mt-3" id="instructions-btn">
-                        <i class="fas fa-info-circle"></i> Instructions
-                    </button>
-                </div>
-            </div>
+    <header class="site-header">
+        <div class="container d-flex justify-content-between align-items-center py-3">
+            <h1 class="m-0">TypeRacer</h1>
+            <button type="button" id="instructions-btn" class="btn btn-outline-light" aria-label="Show instructions">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                <span class="d-none d-sm-inline ms-1">Instructions</span>
+            </button>
         </div>
     </header>
 
-    <main>
-        <div class="container my-5">
-            <div class="row">
-                <div class="col-md-8">
-                    <div class="input-group mb-3">
-                        <label class="input-group-text" for="difficulty">Select Difficulty</label>
-                        <select class="form-select" id="difficulty">
-                            <option value="easy">Easy</option>
-                            <option value="medium">Medium</option>
-                            <option value="hard">Hard</option>
-                        </select>
-                    </div>
-                    <div class="test-area">
-                        <p class="lead">Test your typing speed by typing the text shown below:</p>
-                        <div class="mb-3 p-3 border" id="sample-text">
-                            The cat sat on the mat.
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label visually-hidden" for="user-input">Type Here</label>
-                        <textarea class="form-control" id="user-input" rows="6"
-                            placeholder="Click the start button to begin the test"></textarea>
-                    </div>
-                    <div class="mb-3 text-center">
-                        <button class="btn btn-lg btn-outline-orange" id="start-btn">Start</button>
-                        <button class="btn btn-lg btn-outline-orange" id="stop-btn">Stop</button>
-                        <button class="btn btn-lg btn-outline-orange" id="retry-btn">Retry</button>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div id="results-area" class="text-center">
-                        <h2>Results</h2>
-                        <div>
-                            <p>Level: <span id="level">Easy</span></p>
+    <main class="container my-4">
+        <div class="row g-4">
 
+            <!-- Test area: full width on mobile, two-thirds from medium up -->
+            <section class="col-12 col-md-8" aria-labelledby="test-heading">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 id="test-heading" class="h4">Typing test</h2>
+
+                        <div class="input-group mb-3">
+                            <label class="input-group-text" for="difficulty">Select Difficulty</label>
+                            <select class="form-select" id="difficulty">
+                                <option value="easy" selected>Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
                         </div>
-                        <div>
-                            <p>Time: <span id="time">0</span>s</p>
-                        </div>
-                        <div>
-                            <p>WPM: <span id="wpm">0</span></p>
+
+                        <p id="sample-text" class="sample-text p-3 mb-3">
+                            The quick brown fox jumps over the lazy dog.
+                        </p>
+
+                        <label for="user-input" class="visually-hidden">Type the sample text here</label>
+                        <textarea id="user-input" class="form-control mb-3" rows="4"
+                            placeholder="Click Start, then type the text above here"></textarea>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" id="start-btn" class="btn btn-orange">
+                                <i class="fa-solid fa-play" aria-hidden="true"></i> Start
+                            </button>
+                            <button type="button" id="stop-btn" class="btn btn-dark">
+                                <i class="fa-solid fa-stop" aria-hidden="true"></i> Stop
+                            </button>
+                            <button type="button" id="retry-btn" class="btn btn-outline-dark">
+                                <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Retry
+                            </button>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
+
+            <!-- Results area: stacks below on mobile, one-third from medium up -->
+            <section class="col-12 col-md-4" aria-labelledby="results-heading">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 id="results-heading" class="h4">Results</h2>
+                        <dl class="results mb-0">
+                            <dt>Level</dt>
+                            <dd><span id="result-level">-</span></dd>
+                            <dt>Time</dt>
+                            <dd><span id="result-time">0</span> s</dd>
+                            <dt>WPM</dt>
+                            <dd><span id="result-wpm">0</span></dd>
+                        </dl>
+                    </div>
+                </div>
+            </section>
+
         </div>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.min.js"></script>
-    <!-- Add your own kit code to enable Font Aweseme -->
-    <script src="https://kit.fontawesome.com/YOUR-KIT-CODE-HERE.js" crossorigin="anonymous"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="assets/js/script.js"></script>
 </body>
 
 </html>
