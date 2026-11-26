@@ -22,8 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const difficultySelect = document.getElementById("difficulty");
     const sampleText = document.getElementById("sample-text");
     const userInput = document.getElementById("user-input");
-    const startBtn = document.getElementById("start-btn");
-    const stopBtn = document.getElementById("stop-btn");
+    const retryBtn = document.getElementById("retry-btn");
     const levelDisplay = document.getElementById("level");
     const timeDisplay = document.getElementById("time");
     const wpmDisplay = document.getElementById("wpm");
@@ -31,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Test state
     let startTime = 0;
     let currentText = "";
+    let testRunning = false;
 
     /**
      * Returns a random item from an array
@@ -92,16 +92,22 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     /**
-     * Starts the timer and unlocks the typing area
+     * Puts the results area back to its starting values
+     */
+    const resetResults = () => {
+        levelDisplay.textContent = "-";
+        timeDisplay.textContent = "0";
+        wpmDisplay.textContent = "0";
+    };
+
+    /**
+     * Starts the timer on the first key press
      */
     const startTest = () => {
+        testRunning = true;
         startTime = performance.now();
-        startBtn.disabled = true;
-        stopBtn.disabled = false;
-        userInput.disabled = false;
-        userInput.value = "";
-        sampleText.textContent = currentText;
-        userInput.focus();
+        retryBtn.disabled = true;
+        difficultySelect.disabled = true;
     };
 
     /**
@@ -109,18 +115,55 @@ document.addEventListener("DOMContentLoaded", () => {
      */
     const stopTest = () => {
         const seconds = (performance.now() - startTime) / 1000;
-        startBtn.disabled = false;
-        stopBtn.disabled = true;
+        testRunning = false;
         userInput.disabled = true;
+        retryBtn.disabled = false;
+        difficultySelect.disabled = false;
 
         const correctWords = countCorrectWords(userInput.value, currentText);
         displayResults(seconds, calculateWpm(correctWords, seconds));
     };
 
-    difficultySelect.addEventListener("change", updateSampleText);
-    startBtn.addEventListener("click", startTest);
-    stopBtn.addEventListener("click", stopTest);
-    userInput.addEventListener("input", highlightWords);
+    /**
+     * Starts the test on the first input, then updates the word colours
+     */
+    const handleInput = () => {
+        if (!testRunning && userInput.value.trim() !== "") {
+            startTest();
+        }
+        highlightWords();
+    };
+
+    /**
+     * Enter ends the test (instead of adding a new line)
+     */
+    const handleKeydown = (event) => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            if (testRunning) {
+                stopTest();
+            }
+        }
+    };
+
+    /**
+     * Sets up a fresh test: new sentence at the same level, empty and
+     * enabled typing area, reset results, Retry disabled
+     */
+    const resetTest = () => {
+        testRunning = false;
+        updateSampleText();
+        userInput.value = "";
+        userInput.disabled = false;
+        resetResults();
+        retryBtn.disabled = true;
+        userInput.focus();
+    };
+
+    difficultySelect.addEventListener("change", resetTest);
+    userInput.addEventListener("input", handleInput);
+    userInput.addEventListener("keydown", handleKeydown);
+    retryBtn.addEventListener("click", resetTest);
 
     // Start with a random text from the default difficulty
     updateSampleText();

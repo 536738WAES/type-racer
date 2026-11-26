@@ -22,7 +22,8 @@
     <header class="site-header">
         <div class="container d-flex justify-content-between align-items-center py-3">
             <h1 class="m-0">TypeRacer</h1>
-            <button type="button" id="instructions-btn" class="btn btn-outline-light" aria-label="Show instructions">
+            <button type="button" id="instructions-btn" class="btn btn-outline-light" aria-label="Show instructions"
+                data-bs-toggle="modal" data-bs-target="#instructions-modal">
                 <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
                 <span class="d-none d-sm-inline ms-1">Instructions</span>
             </button>
@@ -50,17 +51,11 @@
                         <p id="sample-text" class="sample-text p-3 mb-3"></p>
 
                         <label for="user-input" class="visually-hidden">Type the sample text here</label>
-                        <textarea id="user-input" class="form-control mb-3" rows="4" disabled
-                            placeholder="Click Start, then type the text above here"></textarea>
+                        <textarea id="user-input" class="form-control mb-3" rows="4"
+                            placeholder="Start typing to begin the test. Press Enter when you've finished."></textarea>
 
                         <div class="d-flex flex-wrap gap-2">
-                            <button type="button" id="start-btn" class="btn btn-orange">
-                                <i class="fa-solid fa-play" aria-hidden="true"></i> Start
-                            </button>
-                            <button type="button" id="stop-btn" class="btn btn-dark" disabled>
-                                <i class="fa-solid fa-stop" aria-hidden="true"></i> Stop
-                            </button>
-                            <button type="button" id="retry-btn" class="btn btn-outline-dark">
+                            <button type="button" id="retry-btn" class="btn btn-orange" disabled>
                                 <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Retry
                             </button>
                         </div>
@@ -87,6 +82,30 @@
 
         </div>
     </main>
+
+    <!-- Instructions modal, opened by the Instructions button via Bootstrap data attributes -->
+    <div class="modal fade" id="instructions-modal" tabindex="-1" aria-labelledby="instructions-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="instructions-title">How to take the test</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ol class="mb-0">
+                        <li>Choose a difficulty: Easy, Medium or Hard.</li>
+                        <li>Click in the box and start typing the sample text. The timer starts on your first key press.</li>
+                        <li>Words turn blue when they're right, and red and underlined when they're wrong.</li>
+                        <li>Press <kbd>Enter</kbd> when you've finished to see your time and words per minute.</li>
+                        <li>Click Retry for a new sentence at the same level.</li>
+                    </ol>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-orange" data-bs-dismiss="modal">Got it</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="assets/js/script.js"></script>
