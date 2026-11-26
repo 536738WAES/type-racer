@@ -1,47 +1,41 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const easyTexts = [
-        "The cat sat on the mat.",
-        "A quick brown fox jumps over the lazy dog.",
-        "She sells seashells by the seashore."
-    ];
+document.addEventListener("DOMContentLoaded", () => {
+    // Sample texts grouped by difficulty, keyed to the <select> option values
+    const texts = {
+        easy: [
+            "The cat sat on the mat.",
+            "A quick brown fox jumps over the lazy dog.",
+            "She sells seashells by the seashore."
+        ],
+        medium: [
+            "To be or not to be, that is the question.",
+            "All that glitters is not gold.",
+            "A journey of a thousand miles begins with a single step."
+        ],
+        hard: [
+            "It was the best of times, it was the worst of times.",
+            "In the beginning God created the heavens and the earth.",
+            "The only thing we have to fear is fear itself."
+        ]
+    };
 
-    const mediumTexts = [
-        "To be or not to be, that is the question.",
-        "All that glitters is not gold.",
-        "A journey of a thousand miles begins with a single step."
-    ];
+    const difficultySelect = document.getElementById("difficulty");
+    const sampleText = document.getElementById("sample-text");
 
-    const hardTexts = [
-        "It was the best of times, it was the worst of times.",
-        "In the beginning God created the heavens and the earth.",
-        "The only thing we have to fear is fear itself."
-    ];
+    /**
+     * Returns a random item from an array
+     */
+    const getRandomText = (textArray) =>
+        textArray[Math.floor(Math.random() * textArray.length)];
 
-    const difficultySelect = document.getElementById('difficulty');
-    const sampleTextDiv = document.getElementById('sample-text');
+    /**
+     * Shows a random sample text for the selected difficulty
+     */
+    const updateSampleText = () => {
+        sampleText.textContent = getRandomText(texts[difficultySelect.value]);
+    };
 
-    function getRandomText(textArray) {
-        const randomIndex = Math.floor(Math.random() * textArray.length);
-        return textArray[randomIndex];
-    }
+    difficultySelect.addEventListener("change", updateSampleText);
 
-    function updateSampleText() {
-        let selectedDifficulty = difficultySelect.value;
-        let selectedText;
-
-        if (selectedDifficulty === 'easy') {
-            selectedText = getRandomText(easyTexts);
-        } else if (selectedDifficulty === 'medium') {
-            selectedText = getRandomText(mediumTexts);
-        } else if (selectedDifficulty === 'hard') {
-            selectedText = getRandomText(hardTexts);
-        }
-
-        sampleTextDiv.textContent = selectedText;
-    }
-
-    difficultySelect.addEventListener('change', updateSampleText);
-
-    // Initialize with a random text from the default difficulty level
+    // Start with a random text from the default difficulty
     updateSampleText();
 });
